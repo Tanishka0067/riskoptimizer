@@ -1,0 +1,40 @@
+{
+  "period_days": 30,
+  "options": [
+    {
+      "id": "A",
+      "name": "Do nothing",
+      "setup_cost": 0,
+      "monthly_cost": 0,
+      "engineering_hours_per_month": 0,
+      "probability_multiplier": 1.0,
+      "recovery_hours": 2.0,
+      "description": "Keep the current system unchanged."
+    },
+    {
+      "id": "B",
+      "name": "Monitoring and recovery runbook",
+      "setup_cost": 0,
+      "monthly_cost": 20,
+      "engineering_hours_per_month": 0,
+      "probability_multiplier": 1.0,
+      "recovery_hours": 0.5,
+      "description": "Detect incidents quickly and follow a documented recovery procedure."
+    },
+    {
+      "id": "C",
+      "name": "Managed failover",
+      "setup_cost": 0,
+      "monthly_cost": 250,
+      "engineering_hours_per_month": 0,
+      "probability_multiplier": 0.25,
+      "recovery_hours": 0.5,
+      "description": "Use a managed standby/failover design to reduce customer-visible outage probability."
+    }
+  ],
+  "notes": [
+    "The probability multiplier is a scenario assumption, not a provider guarantee.",
+    "Managed failover reduces customer-visible outage probability in this model; it does not claim to eliminate underlying component failures.",
+    "Setup costs and engineering time are explicit inputs and can be changed for a real deployment."
+  ]
+}

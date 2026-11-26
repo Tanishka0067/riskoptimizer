@@ -1,0 +1,222 @@
+{
+  "application": "Sample Commerce Application",
+  "period_days": 30,
+  "failure_scenario": {
+    "failed_component": "database",
+    "status": {
+      "database": "failed",
+      "api": "unavailable",
+      "worker": "unavailable",
+      "frontend": "unavailable"
+    },
+    "reasons": {
+      "database": [
+        "The component itself has failed."
+      ],
+      "api": [
+        "PostgreSQL failed or became unavailable; this is an essential dependency."
+      ],
+      "worker": [
+        "PostgreSQL failed or became unavailable; this is an essential dependency."
+      ],
+      "frontend": [
+        "API failed or became unavailable; this is an essential dependency."
+      ]
+    }
+  },
+  "mitigation_analysis": {
+    "options": [
+      {
+        "id": "B",
+        "name": "Monitoring and recovery runbook",
+        "description": "Detect incidents quickly and follow a documented recovery procedure.",
+        "remaining_probability": 0.02,
+        "recovery_hours": 0.5,
+        "recovery_minutes": 30.0,
+        "expected_incident_loss": 20.0,
+        "monthly_mitigation_cost": 20.0,
+        "monthly_setup_cost_amortized": 0.0,
+        "monthly_engineering_cost": 0.0,
+        "additional_monthly_operating_cost": 0.0,
+        "mitigation_total": 20.0,
+        "combined_total": 40.0,
+        "feasible": true,
+        "violations": []
+      },
+      {
+        "id": "A",
+        "name": "Do nothing",
+        "description": "Keep the current system unchanged.",
+        "remaining_probability": 0.02,
+        "recovery_hours": 2.0,
+        "recovery_minutes": 120.0,
+        "expected_incident_loss": 80.0,
+        "monthly_mitigation_cost": 0.0,
+        "monthly_setup_cost_amortized": 0.0,
+        "monthly_engineering_cost": 0.0,
+        "additional_monthly_operating_cost": 0.0,
+        "mitigation_total": 0.0,
+        "combined_total": 80.0,
+        "feasible": false,
+        "violations": [
+          "Recovery time 120 min exceeds RTO 60 min"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Managed failover",
+        "description": "Use a managed standby/failover design to reduce customer-visible outage probability.",
+        "remaining_probability": 0.005,
+        "recovery_hours": 0.5,
+        "recovery_minutes": 30.0,
+        "expected_incident_loss": 5.0,
+        "monthly_mitigation_cost": 250.0,
+        "monthly_setup_cost_amortized": 0.0,
+        "monthly_engineering_cost": 0.0,
+        "additional_monthly_operating_cost": 0.0,
+        "mitigation_total": 250.0,
+        "combined_total": 255.0,
+        "feasible": false,
+        "violations": [
+          "Mitigation cost $250.00 exceeds budget $100.00"
+        ]
+      }
+    ],
+    "recommendation": {
+      "id": "B",
+      "name": "Monitoring and recovery runbook",
+      "description": "Detect incidents quickly and follow a documented recovery procedure.",
+      "remaining_probability": 0.02,
+      "recovery_hours": 0.5,
+      "recovery_minutes": 30.0,
+      "expected_incident_loss": 20.0,
+      "monthly_mitigation_cost": 20.0,
+      "monthly_setup_cost_amortized": 0.0,
+      "monthly_engineering_cost": 0.0,
+      "additional_monthly_operating_cost": 0.0,
+      "mitigation_total": 20.0,
+      "combined_total": 40.0,
+      "feasible": true,
+      "violations": []
+    },
+    "message": "Recommend Monitoring and recovery runbook because it has the lowest combined expected monthly cost among options meeting all constraints."
+  },
+  "additional_scenarios": [
+    {
+      "scenario": "PostgreSQL failure",
+      "failed_component": "database",
+      "impact": [
+        {
+          "component": "database",
+          "name": "PostgreSQL",
+          "status": "failed",
+          "reasons": [
+            "The component itself has failed."
+          ]
+        },
+        {
+          "component": "api",
+          "name": "API",
+          "status": "unavailable",
+          "reasons": [
+            "PostgreSQL failed or became unavailable; this is an essential dependency."
+          ]
+        },
+        {
+          "component": "worker",
+          "name": "Background Worker",
+          "status": "unavailable",
+          "reasons": [
+            "PostgreSQL failed or became unavailable; this is an essential dependency."
+          ]
+        },
+        {
+          "component": "frontend",
+          "name": "Frontend",
+          "status": "unavailable",
+          "reasons": [
+            "API failed or became unavailable; this is an essential dependency."
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Redis Cache failure",
+      "failed_component": "cache",
+      "impact": [
+        {
+          "component": "cache",
+          "name": "Redis Cache",
+          "status": "failed",
+          "reasons": [
+            "The component itself has failed."
+          ]
+        },
+        {
+          "component": "api",
+          "name": "API",
+          "status": "degraded",
+          "reasons": [
+            "Redis Cache failed or became unavailable; this is an optional dependency."
+          ]
+        },
+        {
+          "component": "frontend",
+          "name": "Frontend",
+          "status": "degraded",
+          "reasons": [
+            "API failed or became unavailable; this is an essential dependency."
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Message Queue failure",
+      "failed_component": "queue",
+      "impact": [
+        {
+          "component": "queue",
+          "name": "Message Queue",
+          "status": "failed",
+          "reasons": [
+            "The component itself has failed."
+          ]
+        },
+        {
+          "component": "api",
+          "name": "API",
+          "status": "degraded",
+          "reasons": [
+            "Message Queue failed or became unavailable; this is an optional dependency."
+          ]
+        },
+        {
+          "component": "worker",
+          "name": "Background Worker",
+          "status": "unavailable",
+          "reasons": [
+            "Message Queue failed or became unavailable; this is an essential dependency."
+          ]
+        },
+        {
+          "component": "frontend",
+          "name": "Frontend",
+          "status": "degraded",
+          "reasons": [
+            "API failed or became unavailable; this is an essential dependency."
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": [
+    "All probabilities are illustrative 30-day assumptions, not measured provider reliability.",
+    "The database's 2% probability is treated as a customer-visible outage probability for the worked example.",
+    "Other probabilities represent component failures and must not automatically be interpreted as customer outages.",
+    "A failed optional dependency degrades its dependent component but does not make it unavailable.",
+    "No replicas, automatic failover, retries, or hidden fallback paths are assumed.",
+    "The probability multiplier is a scenario assumption, not a provider guarantee.",
+    "Managed failover reduces customer-visible outage probability in this model; it does not claim to eliminate underlying component failures.",
+    "Setup costs and engineering time are explicit inputs and can be changed for a real deployment."
+  ]
+}

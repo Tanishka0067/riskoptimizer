@@ -1,0 +1,28 @@
+[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31mF[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                                           [100%][0m
+=================================== FAILURES ===================================
+[31m[1m______ test_recovery_labour_and_contractual_penalty_are_in_expected_loss _______[0m
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mtest_recovery_labour_and_contractual_penalty_are_in_expected_loss[39;49;00m():[90m[39;49;00m
+        [90m# 10% chance * (2h * $100 downtime + 2h * $20 recovery labour + $50 penalty)[39;49;00m[90m[39;49;00m
+>       [94massert[39;49;00m expected_incident_loss([90m[39;49;00m
+            [94m0.10[39;49;00m, [94m2[39;49;00m, [94m100[39;49;00m, recovery_work_cost_per_hour=[94m20[39;49;00m,[90m[39;49;00m
+            contractual_penalty_per_incident=[94m50[39;49;00m[90m[39;49;00m
+        ) == [94m35[39;49;00m[90m[39;49;00m
+[1m[31mE       assert 29.0 == 35[0m
+[1m[31mE        +  where 29.0 = expected_incident_loss(0.1, 2, 100, recovery_work_cost_per_hour=20, contractual_penalty_per_incident=50)[0m
+
+[1m[31mtests/test_calculator.py[0m:40: AssertionError
+[36m[1m=========================== short test summary info ============================[0m
+[31mFAILED[0m tests/test_calculator.py::[1mtest_recovery_labour_and_contractual_penalty_are_in_expected_loss[0m - assert 29.0 == 35
+ +  where 29.0 = expected_incident_loss(0.1, 2, 100, recovery_work_cost_per_hour=20, contractual_penalty_per_incident=50)
+[31m[31m[1m1 failed[0m, [32m13 passed[0m[31m in 0.10s[0m[0m
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.

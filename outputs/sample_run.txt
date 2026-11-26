@@ -1,0 +1,55 @@
+==============================================================
+RISKOPTIMIZER | RELIABILITY AND COST ANALYSIS
+==============================================================
+Application: Sample Commerce Application
+Analysis period: 30 days
+
+=== FAILURE SCENARIO: PostgreSQL ===
+- PostgreSQL: FAILED
+    Reason: The component itself has failed.
+- API: UNAVAILABLE
+    Reason: PostgreSQL failed or became unavailable; this is an essential dependency.
+- Background Worker: UNAVAILABLE
+    Reason: PostgreSQL failed or became unavailable; this is an essential dependency.
+- Frontend: UNAVAILABLE
+    Reason: API failed or became unavailable; this is an essential dependency.
+Note: This traces dependency impact; it does not claim every affected
+component causes a full customer-visible outage.
+
+=== MITIGATION COMPARISON ===
+Option                              Risk loss   Mitigation        Total       Status
+Monitoring and recovery runbook     USD 20.00    USD 20.00    USD 40.00     FEASIBLE
+Do nothing                          USD 80.00     USD 0.00    USD 80.00     FEASIBLE
+Managed failover                     USD 5.00   USD 250.00   USD 255.00     FEASIBLE
+
+=== RECOMMENDATION ===
+Recommend Monitoring and recovery runbook because it has the lowest combined expected monthly cost among options meeting all constraints.
+Chosen option: Monitoring and recovery runbook
+Remaining customer-outage probability: 2.00% per analysis period
+Recovery time: 30 minutes
+Combined expected monthly cost: USD 40.00
+
+=== ASSUMPTIONS AND LIMITATIONS ===
+- All probabilities are illustrative 30-day assumptions, not measured provider reliability.
+- The database's 2% probability is treated as a customer-visible outage probability for the worked example.
+- Other probabilities represent component failures and must not automatically be interpreted as customer outages.
+- A failed optional dependency degrades its dependent component but does not make it unavailable.
+- No replicas, automatic failover, retries, or hidden fallback paths are assumed.
+- The probability multiplier is a scenario assumption, not a provider guarantee.
+- Managed failover reduces customer-visible outage probability in this model; it does not claim to eliminate underlying component failures.
+- Setup costs and engineering time are explicit inputs and can be changed for a real deployment.
+- One relevant outage at most in the period; correlated failures are not modelled.
+- The optimizer evaluates the database customer-outage scenario separately.
+- Component impact tracing is deterministic; it is not a probability simulation.
+
+Full machine-readable report saved to: outputs/report.json
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.

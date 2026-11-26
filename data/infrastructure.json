@@ -1,0 +1,96 @@
+{
+  "name": "Sample Commerce Application",
+  "period_days": 30,
+  "business": {
+    "full_outage_loss_per_hour": 2000,
+    "degraded_loss_per_hour": 500,
+    "currency": "USD",
+    "mitigation_engineering_cost_per_hour": 100,
+    "incident_recovery_engineering_cost_per_hour": 0,
+    "contractual_penalty_per_incident": 0,
+    "additional_monthly_operating_cost": 0
+  },
+  "components": [
+    {
+      "id": "frontend",
+      "name": "Frontend",
+      "failure_probability": 0.01,
+      "failure_probability_type": "component",
+      "recovery_hours": 0.5
+    },
+    {
+      "id": "api",
+      "name": "API",
+      "failure_probability": 0.03,
+      "failure_probability_type": "component",
+      "recovery_hours": 1.0
+    },
+    {
+      "id": "database",
+      "name": "PostgreSQL",
+      "failure_probability": 0.02,
+      "failure_probability_type": "customer_outage",
+      "recovery_hours": 2.0
+    },
+    {
+      "id": "cache",
+      "name": "Redis Cache",
+      "failure_probability": 0.1,
+      "failure_probability_type": "component",
+      "recovery_hours": 0.25
+    },
+    {
+      "id": "queue",
+      "name": "Message Queue",
+      "failure_probability": 0.05,
+      "failure_probability_type": "component",
+      "recovery_hours": 1.0
+    },
+    {
+      "id": "worker",
+      "name": "Background Worker",
+      "failure_probability": 0.04,
+      "failure_probability_type": "component",
+      "recovery_hours": 1.0
+    }
+  ],
+  "dependencies": [
+    {
+      "component": "frontend",
+      "depends_on": "api",
+      "essential": true
+    },
+    {
+      "component": "api",
+      "depends_on": "database",
+      "essential": true
+    },
+    {
+      "component": "api",
+      "depends_on": "cache",
+      "essential": false
+    },
+    {
+      "component": "api",
+      "depends_on": "queue",
+      "essential": false
+    },
+    {
+      "component": "worker",
+      "depends_on": "queue",
+      "essential": true
+    },
+    {
+      "component": "worker",
+      "depends_on": "database",
+      "essential": true
+    }
+  ],
+  "notes": [
+    "All probabilities are illustrative 30-day assumptions, not measured provider reliability.",
+    "The database's 2% probability is treated as a customer-visible outage probability for the worked example.",
+    "Other probabilities represent component failures and must not automatically be interpreted as customer outages.",
+    "A failed optional dependency degrades its dependent component but does not make it unavailable.",
+    "No replicas, automatic failover, retries, or hidden fallback paths are assumed."
+  ]
+}
